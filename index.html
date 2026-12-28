@@ -86,4 +86,20 @@
   }
 
   setInterval(function () {
-    for (var i = 0; i
+    for (var i = 0; i < petals.length; i++) {
+      var p = petals[i];
+      p.y += p.speed;
+      p.phase += 0.03;
+      p.angle += 2;
+      if (p.y > 102) { p.y = -5; p.x = Math.random() * 100; }
+      p.el.style.top = p.y + '%';
+      p.el.style.left = (p.x + Math.sin(p.phase) * 2) + '%';
+      var turn = 'rotate(' + p.angle + 'deg)';
+      p.el.style.webkitTransform = turn;
+      p.el.style.transform = turn;
+    }
+  }, 33);
+})();
+</script>
+</body>
+</html>
