@@ -1,80 +1,220 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+
 <style>
-  body { margin:0; height:100vh; overflow:hidden;
-         background:#ffa6da url('banner.jpg') center / cover no-repeat; }
-  iframe { position:absolute; left:-9999px; }
+* {
+  box-sizing: border-box;
+}
 
-  .player { position:absolute; top:74%; left:0; width:100%;
-            text-align:center; white-space:nowrap; }
+body {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #ffa6da url('banner.jpg') center center / contain no-repeat;
+  background-color: #ffa6da;
+  font-family: Arial, sans-serif;
+}
 
-  .turntable { display:inline-block; position:relative; vertical-align:middle;
-               width:6vw; height:6vw; }
+/* Скрытый YouTube-плеер */
+iframe {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+}
 
-  .disc { position:absolute; top:0; left:0; width:100%; height:100%;
-          border-radius:50%;
-          background:repeating-radial-gradient(circle,
-                     #0b0b0b 0, #0b0b0b 1px, #252525 2px, #0b0b0b 3px);
-          box-shadow:inset 0 0 0 2px #333;
-          -webkit-animation:spin 1.8s linear infinite;
-          animation:spin 1.8s linear infinite; }
+/* Музыкальный блок */
+.player {
+  position: absolute;
+  top: 74%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
 
-  .label { position:absolute; top:31%; left:31%; width:38%; height:38%;
-           border-radius:50%; box-shadow:0 0 0 1px #d9b45b;
-           background:linear-gradient(90deg,#c2379f 50%,#8e2a8b 50%); }
-  .label:after { content:''; position:absolute; top:44%; left:44%;
-                 width:12%; height:12%; border-radius:50%; background:#eee; }
+.turntable {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+  width: 6vw;
+  height: 6vw;
+  min-width: 45px;
+  min-height: 45px;
+}
 
-  .shine { position:absolute; top:0; left:0; width:100%; height:100%;
-           border-radius:50%;
-           background:linear-gradient(135deg, transparent 30%,
-                      rgba(255,255,255,.22) 45%, transparent 58%,
-                      rgba(255,255,255,.12) 75%, transparent 88%); }
+.disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,
+    #0b0b0b 0,
+    #0b0b0b 1px,
+    #252525 2px,
+    #0b0b0b 3px);
+  box-shadow: inset 0 0 0 2px #333;
+  animation: spin 1.8s linear infinite;
+}
 
-  .arm { position:absolute; top:-6%; right:-12%; width:4%; height:62%;
-         background:linear-gradient(90deg,#fff,#999); border-radius:3px;
-         -webkit-transform-origin:top center; transform-origin:top center;
-         -webkit-transform:rotate(28deg); transform:rotate(28deg); }
-  .arm:before { content:''; position:absolute; top:-6%; left:-150%;
-                width:400%; padding-top:400%; border-radius:50%; background:#bbb; }
-  .arm:after { content:''; position:absolute; bottom:-6%; left:-75%;
-               width:250%; height:18%; background:#444; border-radius:2px; }
+.label {
+  position: absolute;
+  top: 31%;
+  left: 31%;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #d9b45b;
+  background: linear-gradient(90deg, #c2379f 50%, #8e2a8b 50%);
+}
 
-  .title { display:inline-block; vertical-align:middle; margin-left:1.5vw;
-           font:bold italic 2.2vw Arial; color:#8e2a8b; }
+.label:after {
+  content: '';
+  position: absolute;
+  top: 44%;
+  left: 44%;
+  width: 12%;
+  height: 12%;
+  border-radius: 50%;
+  background: #eee;
+}
 
-  @-webkit-keyframes spin { to { -webkit-transform:rotate(360deg); } }
-  @keyframes spin { to { transform:rotate(360deg); } }
+.shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg,
+    transparent 30%,
+    rgba(255,255,255,.22) 45%,
+    transparent 58%,
+    rgba(255,255,255,.12) 75%,
+    transparent 88%);
+}
+
+.arm {
+  position: absolute;
+  top: -6%;
+  right: -12%;
+  width: 4%;
+  height: 62%;
+  background: linear-gradient(90deg, #fff, #999);
+  border-radius: 3px;
+  transform-origin: top center;
+  transform: rotate(28deg);
+}
+
+.arm:before {
+  content: '';
+  position: absolute;
+  top: -6%;
+  left: -150%;
+  width: 400%;
+  padding-top: 400%;
+  border-radius: 50%;
+  background: #bbb;
+}
+
+.arm:after {
+  content: '';
+  position: absolute;
+  bottom: -6%;
+  left: -75%;
+  width: 250%;
+  height: 18%;
+  background: #444;
+  border-radius: 2px;
+}
+
+.title {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 1.5vw;
+  font: bold italic 2.2vw Arial;
+  color: #8e2a8b;
+}
+
+/* Кнопка музыки */
+.music-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 12px 25px;
+  border: 2px solid #8e2a8b;
+  border-radius: 25px;
+  background: #fff;
+  color: #8e2a8b;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.music-button:hover {
+  background: #8e2a8b;
+  color: #fff;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 </style>
 </head>
+
 <body>
-  <div class="player">
-    <div class="turntable">
-      <div class="disc"><div class="label"></div></div>
-      <div class="shine"></div>
-      <div class="arm"></div>
+
+<div class="player">
+  <div class="turntable">
+    <div class="disc">
+      <div class="label"></div>
     </div>
-    <div class="title">♪ Nirvana - Lithium</div>
+    <div class="shine"></div>
+    <div class="arm"></div>
   </div>
 
-  <iframe width="480" height="270" allow="autoplay; encrypted-media"
-    src="https://youtu.be/Nkxs2TnJZj8?t=497">
-  </iframe>
+  <div class="title">♪ Come As You Are</div>
+
+  <button class="music-button" id="musicButton">
+    ▶ Включить музыку
+  </button>
+</div>
+
+<iframe
+  id="music"
+  allow="autoplay; encrypted-media"
+  referrerpolicy="strict-origin-when-cross-origin"
+  src="https://www.youtube.com/embed/Nkxs2TnJZj8?start=497&enablejsapi=1">
+</iframe>
 
 <script>
 (function () {
   var petals = [];
+
   for (var i = 0; i < 30; i++) {
     var el = document.createElement('div');
     var size = 10 + Math.random() * 12;
-    el.style.cssText = 'position:absolute; pointer-events:none;' +
-      'width:' + size + 'px; height:' + (size * 0.75) + 'px;' +
-      'border-radius:100% 0 100% 0; opacity:0.9;' +
+
+    el.style.cssText =
+      'position:fixed;pointer-events:none;z-index:2;' +
+      'width:' + size + 'px;' +
+      'height:' + (size * 0.75) + 'px;' +
+      'border-radius:100% 0 100% 0;opacity:0.9;' +
       'background:linear-gradient(135deg,#ffffff,#ff7fc4);';
+
     document.body.appendChild(el);
+
     petals.push({
       el: el,
       x: Math.random() * 100,
@@ -88,18 +228,37 @@
   setInterval(function () {
     for (var i = 0; i < petals.length; i++) {
       var p = petals[i];
+
       p.y += p.speed;
       p.phase += 0.03;
       p.angle += 2;
-      if (p.y > 102) { p.y = -5; p.x = Math.random() * 100; }
+
+      if (p.y > 102) {
+        p.y = -5;
+        p.x = Math.random() * 100;
+      }
+
       p.el.style.top = p.y + '%';
-      p.el.style.left = (p.x + Math.sin(p.phase) * 2) + '%';
+      p.el.style.left =
+        (p.x + Math.sin(p.phase) * 2) + '%';
+
       var turn = 'rotate(' + p.angle + 'deg)';
-      p.el.style.webkitTransform = turn;
       p.el.style.transform = turn;
     }
   }, 33);
+
+  var button = document.getElementById('musicButton');
+  var music = document.getElementById('music');
+
+  button.addEventListener('click', function () {
+    music.src =
+      'https://www.youtube.com/embed/Nkxs2TnJZj8?start=497&autoplay=1';
+
+    button.textContent = '♪ Nirvana - Lithium';
+  });
 })();
 </script>
+
 </body>
 </html>
+```
