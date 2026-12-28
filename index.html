@@ -57,26 +57,23 @@
       <div class="shine"></div>
       <div class="arm"></div>
     </div>
-    <div class="title">♪ Nirvana - Lithium</div>
+    <div class="title">♪ Come As You Are</div>
   </div>
 
-  <iframe
-    width="480"
-    height="270"
-    allow="autoplay; encrypted-media"
-    src="https://www.youtube.com/embed/Nkxs2TnJZj8?autoplay=1&start=497&playsinline=1">
+  <iframe width="480" height="270" allow="autoplay; encrypted-media"
+    src="https://www.youtube.com/embed/pkcJEvMcnEg?autoplay=1">
   </iframe>
 
 <script>
 (function () {
   var petals = [];
-  for (var i = 0; i < 30; i++) {
+  for (var i = 0; i < 35; i++) {
     var el = document.createElement('div');
-    var size = 10 + Math.random() * 12;
+    var size = 18 + Math.random() * 16;
     el.style.cssText = 'position:absolute; pointer-events:none;' +
       'width:' + size + 'px; height:' + (size * 0.75) + 'px;' +
-      'border-radius:100% 0 100% 0; opacity:0.9;' +
-      'background:linear-gradient(135deg,#ffffff,#ff7fc4);';
+      'border-radius:100% 0 100% 0; border:2px solid #ffffff;' +
+      'background:linear-gradient(135deg,#ff9ed2,#e6217f);';
     document.body.appendChild(el);
     petals.push({
       el: el,
@@ -94,7 +91,7 @@
       p.y += p.speed;
       p.phase += 0.03;
       p.angle += 2;
-      if (p.y > 102) { p.y = -5; p.x = Math.random() * 100; }
+      if (p.y > 102) { p.y = -8; p.x = Math.random() * 100; }
       p.el.style.top = p.y + '%';
       p.el.style.left = (p.x + Math.sin(p.phase) * 2) + '%';
       var turn = 'rotate(' + p.angle + 'deg)';
