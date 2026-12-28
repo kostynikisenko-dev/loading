@@ -7,9 +7,34 @@
   body { margin:0; height:100vh; overflow:hidden;
          background:#ffa6da url('banner.jpg') center / cover no-repeat; }
   iframe { position:absolute; left:-9999px; }
+
+  .player { position:absolute; top:73%; left:0; width:100%;
+            text-align:center; white-space:nowrap; }
+
+  .disc { display:inline-block; position:relative; vertical-align:middle;
+          width:9vw; height:9vw; border-radius:50%;
+          background:repeating-radial-gradient(circle, #111 0, #111 3px, #333 4px);
+          box-shadow:0 0 20px rgba(80,0,80,.4);
+          -webkit-animation:spin 3s linear infinite;
+          animation:spin 3s linear infinite; }
+  .label { position:absolute; top:30%; left:30%; width:40%; height:40%;
+           border-radius:50%; background:#8e2a8b; }
+  .label i { position:absolute; top:12%; left:44%; width:12%; height:28%;
+             background:#fff; }
+
+  .title { display:inline-block; vertical-align:middle; margin-left:1.5vw;
+           font:bold italic 2.6vw Arial; color:#8e2a8b; }
+
+  @-webkit-keyframes spin { to { -webkit-transform:rotate(360deg); } }
+  @keyframes spin { to { transform:rotate(360deg); } }
 </style>
 </head>
 <body>
+  <div class="player">
+    <div class="disc"><div class="label"><i></i></div></div>
+    <div class="title">♪ Come As You Are</div>
+  </div>
+
   <iframe width="480" height="270" allow="autoplay; encrypted-media"
     src="https://www.youtube.com/embed/_0i1uzW_AxA?autoplay=1&loop=1&playlist=_0i1uzW_AxA">
   </iframe>
