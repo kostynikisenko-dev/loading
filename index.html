@@ -2,13 +2,18 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
   body { margin:0; height:100vh; overflow:hidden;
          background:#ffa6da url('banner.jpg') center / cover no-repeat; }
+  iframe { position:absolute; left:-9999px; }
+
   .player { position:absolute; top:74%; left:0; width:100%;
             text-align:center; white-space:nowrap; }
+
   .turntable { display:inline-block; position:relative; vertical-align:middle;
                width:6vw; height:6vw; }
+
   .disc { position:absolute; top:0; left:0; width:100%; height:100%;
           border-radius:50%;
           background:repeating-radial-gradient(circle,
@@ -16,16 +21,19 @@
           box-shadow:inset 0 0 0 2px #333;
           -webkit-animation:spin 1.8s linear infinite;
           animation:spin 1.8s linear infinite; }
+
   .label { position:absolute; top:31%; left:31%; width:38%; height:38%;
            border-radius:50%; box-shadow:0 0 0 1px #d9b45b;
            background:linear-gradient(90deg,#c2379f 50%,#8e2a8b 50%); }
   .label:after { content:''; position:absolute; top:44%; left:44%;
                  width:12%; height:12%; border-radius:50%; background:#eee; }
+
   .shine { position:absolute; top:0; left:0; width:100%; height:100%;
            border-radius:50%;
            background:linear-gradient(135deg, transparent 30%,
                       rgba(255,255,255,.22) 45%, transparent 58%,
                       rgba(255,255,255,.12) 75%, transparent 88%); }
+
   .arm { position:absolute; top:-6%; right:-12%; width:4%; height:62%;
          background:linear-gradient(90deg,#fff,#999); border-radius:3px;
          -webkit-transform-origin:top center; transform-origin:top center;
@@ -34,8 +42,10 @@
                 width:400%; padding-top:400%; border-radius:50%; background:#bbb; }
   .arm:after { content:''; position:absolute; bottom:-6%; left:-75%;
                width:250%; height:18%; background:#444; border-radius:2px; }
+
   .title { display:inline-block; vertical-align:middle; margin-left:1.5vw;
            font:bold italic 2.2vw Arial; color:#8e2a8b; }
+
   @-webkit-keyframes spin { to { -webkit-transform:rotate(360deg); } }
   @keyframes spin { to { transform:rotate(360deg); } }
 </style>
@@ -47,12 +57,49 @@
       <div class="shine"></div>
       <div class="arm"></div>
     </div>
-    <div class="title">♪ Nirvana - Lithium</div>
+    <div class="title">♪ Smells Like Teen Spirit</div>
   </div>
 
-  <audio src="music.mp3" autoplay></audio>
+  <iframe width="480" height="270" allow="autoplay; encrypted-media"
+    src="https://www.youtube.com/embed/Nkxs2TnJZj8?autoplay=1">
+  </iframe>
 
 <script>
 (function () {
   var petals = [];
-  for (var i = 0; i
+  for (var i = 0; i < 30; i++) {
+    var el = document.createElement('div');
+    var size = 10 + Math.random() * 12;
+    el.style.cssText = 'position:absolute; pointer-events:none;' +
+      'width:' + size + 'px; height:' + (size * 0.75) + 'px;' +
+      'border-radius:100% 0 100% 0; opacity:0.9;' +
+      'background:linear-gradient(135deg,#ffffff,#ff7fc4);';
+    document.body.appendChild(el);
+    petals.push({
+      el: el,
+      x: Math.random() * 100,
+      y: Math.random() * 110 - 10,
+      speed: 0.15 + Math.random() * 0.25,
+      angle: Math.random() * 360,
+      phase: Math.random() * 6
+    });
+  }
+
+  setInterval(function () {
+    for (var i = 0; i < petals.length; i++) {
+      var p = petals[i];
+      p.y += p.speed;
+      p.phase += 0.03;
+      p.angle += 2;
+      if (p.y > 102) { p.y = -5; p.x = Math.random() * 100; }
+      p.el.style.top = p.y + '%';
+      p.el.style.left = (p.x + Math.sin(p.phase) * 2) + '%';
+      var turn = 'rotate(' + p.angle + 'deg)';
+      p.el.style.webkitTransform = turn;
+      p.el.style.transform = turn;
+    }
+  }, 33);
+})();
+</script>
+</body>
+</html>
